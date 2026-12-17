@@ -1,50 +1,53 @@
 # Pennywise — Income & Expense Tracker
 
-A responsive, browser-based finance tracker built with plain HTML, CSS, and JavaScript. Add income and expenses, see totals update immediately, and keep your records between visits in your browser.
+A responsive, browser-based personal finance tracker built strictly with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)**. Record income and expenses, edit or delete entries, visualize category breakdowns, and keep your data across sessions with `localStorage`.
+
+## Live Demo
+
+- **GitHub Pages:** [https://hrithikarajesh-09.github.io/PennyWise/](https://hrithikarajesh-09.github.io/PennyWise/)
 
 ## Features
 
-- Add income or expense entries with a description, amount, category, and date
-- View total income, total expenses, and current balance
-- Search and filter transactions, then delete entries
-- See expense totals grouped by category
-- Save data with browser `localStorage`
-- Switch between light and dark themes
-- Export transactions to a CSV file
-- Responsive layout for phones, tablets, and desktops
+### Core Features
+- **Add, Edit & Delete Transactions:** Modal form with description, amount (INR), type (`Income` / `Expense`), category, and date.
+- **Instant Summary Cards:** Live calculation of **Total Balance**, **Total Income**, and **Total Expenses** with entry counts.
+- **Search & Filters:** Filter transactions by type (`All`, `Income`, `Expenses`), category dropdown, and live text search.
+- **Form Validation & Empty State:** Inline validation messages for missing or non-positive values, plus friendly empty and no-results states.
+- **Browser Persistence (`localStorage`):** Transactions, theme preference, and selected target currency are saved locally.
 
-## Run it
+### Bonus Features
+- **Dark / Light Mode Toggle:** Persistent theme switching with accessible `aria-pressed` states.
+- **Category Breakdown Visualization:** Interactive toggle between **Expenses** and **Income** category bar charts.
+- **CSV Export:** Download all transactions as a formatted `.csv` file.
+- **Live Currency Conversion:** Uses `fetch` and `async/await` with the [Frankfurter API](https://www.frankfurter.app/) to convert your INR balance into `USD`, `EUR`, `GBP`, `JPY`, or `AUD` (with offline fallback).
 
-No dependencies or build step are needed. Download or clone this repository, then open `index.html` in a modern browser. For a local web server, use the **Live Server** extension in Visual Studio Code and select **Open with Live Server** on `index.html`.
+## Screenshots
 
-## Publish with GitHub Pages
+> Add your screenshots into a `screenshots/` folder after opening the live site and update these paths:
 
-1. Create a new, public repository on GitHub. Leave **Add a README** unchecked if you are pushing this folder as-is.
-2. Open PowerShell or a terminal in this project folder.
-3. Run these commands, replacing `YOUR-USERNAME` and `YOUR-REPOSITORY` with your GitHub details:
+- `screenshots/desktop-light.png` — Desktop dashboard (Light Mode)
+- `screenshots/desktop-dark.png` — Desktop dashboard (Dark Mode)
+- `screenshots/mobile-view.png` — Mobile responsive layout
 
+## Run Locally
+
+1. Clone the repository:
    ```bash
-   git init
-   git add index.html style.css script.js README.md .gitignore
-   git commit -m "Build Pennywise income and expense tracker"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   git push -u origin main
+   git clone https://github.com/hrithikarajesh-09/PennyWise.git
    ```
+2. Open `index.html` directly in your browser (or use the **Live Server** extension in your IDE).
 
-4. On GitHub, open the repository and go to **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then click **Save**.
-6. Wait for GitHub Pages to finish publishing. The live site URL is usually `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`. Put the repository URL in the “Github URL” field and this live site URL in the “Submission URL” field shown in your screenshot.
+## Tech Stack & ES6+ Concepts
 
-For later changes, run `git add .`, `git commit -m "Describe your change"`, and `git push` from the project folder.
+- **HTML5:** Semantic landmarks (`aside`, `main`, `header`, `section`, `footer`, `dialog`, `form`), explicit `<label>` bindings, `aria-live` updates, and `alt` text on logo images.
+- **CSS3:** Custom properties, Flexbox & CSS Grid, light/dark themes, `:focus-visible` accessibility rings, and responsive breakpoints (`1050px`, `760px`, `540px`).
+- **JavaScript (ES6+):** Arrow functions, `const`/`let`, template literals, destructuring, spread syntax, `map`/`filter`/`reduce`/`find`, `Intl.NumberFormat`, `localStorage`, and `async/await` with `fetch`.
 
-## Data and privacy
+## AI Assistance Disclosure
 
-Transactions and the theme choice are saved in `localStorage` in the current browser. They are not uploaded to a server, and they will not automatically appear on another device or browser. Export a CSV to keep a separate copy of your records.
+AI assistance was used during development to:
+- Un-minify and format the HTML, CSS, and JavaScript files for readability and viva preparation.
+- Add the edit transaction modal flow, category dropdown filter, accessible focus/label improvements, and the `fetch`/`async-await` live currency exchange rate integration.
+- Structure this README documentation.
 
-## Built with
-
-- HTML5, CSS3, and vanilla JavaScript (ES6+)
-- Google Fonts (DM Sans and Manrope); system fonts are used if the fonts cannot load
-
-AI assistance was used to help draft and organize the initial project files. Review and understand the code before submitting it, and make any changes needed to match your course requirements.
+All code has been reviewed and understood line by line.
