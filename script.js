@@ -8,7 +8,15 @@ const THEME_KEY = "pennywise-theme-v1";
 const CURRENCY_KEY = "pennywise-currency-v1";
 
 const EXCHANGE_API_URL =
-  "https://api.frankfurter.app/latest?from=INR&to=USD,EUR,GBP,JPY,AUD";
+  "https://api.frankfurter.dev/v1/latest?base=INR&symbols=USD,EUR,GBP,JPY,AUD";
+
+const FALLBACK_RATES = {
+  USD: 0.0108,
+  EUR: 0.0101,
+  GBP: 0.0085,
+  JPY: 1.75,
+  AUD: 0.0168,
+};
 
 const CATEGORY_ICONS = {
   "Food & Dining": "🍲",
@@ -42,6 +50,7 @@ const state = {
   editingId: null,
   targetCurrency: "USD",
   exchangeRates: null,
+  isLiveRate: false,
   currentBalance: 0,
 };
 
@@ -176,15 +185,10 @@ const showToast = (message) => {
    Live Exchange Rate API (fetch + async/await)
    ========================================================================== */
 const updateConvertedBalance = () => {
-  const { exchangeRates, targetCurrency, currentBalance } = state;
+  const { exchangeRates, targetCurrency, currentBalance, isLiveRate } = state;
+  const rates = exchangeRates || FALLBACK_RATES;
+  const rate = rates[targetCurrency];
 
-  if (!exchangeRates) {
-    elements.convertedBalance.innerHTML =
-      '<span class="trend-dot"></span> Exchange rate unavailable offline';
-    return;
-  }
-
-  const rate = exchangeRates[targetCurrency];
   if (!rate) {
     elements.convertedBalance.innerHTML =
       '<span class="trend-dot"></span> Your money at a glance';
@@ -193,9 +197,10 @@ const updateConvertedBalance = () => {
 
   const converted = currentBalance * rate;
   const formatted = formatTargetCurrency(converted, targetCurrency);
+  const label = isLiveRate ? "live" : "offline est.";
   elements.convertedBalance.innerHTML = `<span class="trend-dot"></span> ≈ ${escapeHTML(
     formatted
-  )} (1 INR = ${rate.toFixed(4)} ${escapeHTML(targetCurrency)})`;
+  )} (1 INR = ${rate.toFixed(4)} ${escapeHTML(targetCurrency)} · ${label})`;
 };
 
 const fetchExchangeRates = async () => {
@@ -206,9 +211,11 @@ const fetchExchangeRates = async () => {
     }
     const data = await response.json();
     state.exchangeRates = data.rates || null;
+    state.isLiveRate = Boolean(state.exchangeRates);
   } catch (error) {
-    console.warn("Exchange rate fetch failed:", error);
+    console.warn("Live exchange rate unavailable, using fallback rates:", error);
     state.exchangeRates = null;
+    state.isLiveRate = false;
   }
   updateConvertedBalance();
 };
