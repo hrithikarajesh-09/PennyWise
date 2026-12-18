@@ -23,11 +23,17 @@ A responsive, browser-based personal finance tracker built strictly with **HTML5
 
 ## Screenshots
 
-> Add your screenshots into a `screenshots/` folder after opening the live site and update these paths:
+### Desktop View (Light Mode)
+![Pennywise Desktop Light Mode](screenshots/desktop-light.png)
 
-- `screenshots/desktop-light.png` — Desktop dashboard (Light Mode)
-- `screenshots/desktop-dark.png` — Desktop dashboard (Dark Mode)
-- `screenshots/mobile-view.png` — Mobile responsive layout
+### Desktop View (Dark Mode)
+![Pennywise Desktop Dark Mode](screenshots/desktop-dark.png)
+
+### Add / Edit Transaction Modal
+![Pennywise Add Transaction Modal](screenshots/add-modal.png)
+
+### Mobile Responsive View
+![Pennywise Mobile View](screenshots/mobile-view.png)
 
 ## Run Locally
 
