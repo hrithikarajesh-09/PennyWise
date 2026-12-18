@@ -562,6 +562,7 @@ h1 span {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .panel-heading h2,
@@ -633,7 +634,8 @@ h1 span {
 .filter-select {
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 6px 8px;
+  height: 30px;
+  padding: 0 8px;
   background: var(--surface);
   color: var(--ink);
   font-size: 10px;
@@ -646,7 +648,8 @@ h1 span {
   gap: 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  padding: 6px 8px;
+  height: 30px;
+  padding: 0 8px;
   color: #a1aba4;
   width: 125px;
 }
@@ -870,6 +873,8 @@ h1 span {
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .chip-tab {
